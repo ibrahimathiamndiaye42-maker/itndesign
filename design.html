@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITN Design & Création</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* === Styles de base === */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f4f4;
+    scroll-behavior: smooth;
+}
+header {
+    background-color: #25d366;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    animation: fadeIn 1s ease-out;
+}
+nav {
+    /* background-color: #34495e; */
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px 25px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+nav a:hover {
+    color: #25d366;
+    transform: scale(1.1);
+}
+section {
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: auto;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+h2 {
+    color: #25d366;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* === Section produits === */
+.products-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+.product {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.25);
+}
+.product h3 {
+    margin-top: 0;
+}
+.product p {
+    margin: 15px 0;
+}
+.product button {
+    background-color: #25d366;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+.product button:hover {
+    background-color: #25d366;
+    transform: scale(1.05);
+}
+
+/* === Carousel multi-images/vidéos === */
+.carousel {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+/* .carousel img, .carousel video {
+    flex: 0 0 auto;
+    width: 300px;
+    max-width: 100%;
+    border-radius: 12px;
+    transition: transform 0.3s;
+} */
+
+.carousel img, .carousel video {
+    flex: 0 0 auto;
+    width: 300px;         /* largeur fixe pour le carousel */
+    height: 270px;        /* hauteur fixe pour un aspect uniforme */
+    object-fit: cover;    /* garde le ratio, recadre si nécessaire */
+    border-radius: 12px;
+    transition: transform 3.6s;
+}
+
+.carousel img:hover, .carousel video:hover {
+    transform: scale(1.05);
+}
+.carousel::-webkit-scrollbar {
+    height: 8px;
+}
+.carousel::-webkit-scrollbar-thumb {
+    background-color: #25d366;
+    border-radius: 4px;
+}
+
+/* === Footer === */
+footer {
+    background-color: #25d366;
+    color: white;
+    text-align: center;
+    padding: 25px 0;
+}
+
+/* === Bouton WhatsApp flottant === */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    animation: bounce 2s infinite;
+}
+.whatsapp-float img {
+    width: 65px;
+    height: 65px;
+    transition: transform 0.3s;
+}
+.whatsapp-float img:hover {
+    transform: scale(1.1);
+}
+
+/* === Animations CSS === */
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* === Responsive === */
+@media(max-width:768px){
+    .carousel img, .carousel video {
+        width: 90%;
+    }
+    nav {
+        flex-wrap: wrap;
+    }
+}
+.nav1{
+    display: flex;
+    gap: 690px;
+}
+.logo{
+    width: 85px;
+    border-radius: 20px;
+}
+.im{
+    width: 175%;
+ border-radius: 150px;
+}
+#accueil{
+    background-image: url("Capture d’écran 2026-01-02 160027.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 400px;
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <div class="nav1"> 
+    <div class="logo"> 
+        <img class="im" src="ChatGPT Image 1 janv. 2026, 19_31_56.png" alt="ITN Design">
+        
+    </div>
+    
+    <div><nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#produits">Produits</a>
+    <a href="#apropos">À propos</a>
+    <a href="#contact">Contact</a>
+</nav></div>
+</div>
+    <h1>ITN Design & Création</h1>
+    <p>Meubles, Bois, Zinc/Ardoise/Tuiles & Construction</p>
+</header>
+
+
+
+<section id="accueil" class="hero animate-section">
+    <div class="hero-content">
+        <h2>Bienvenue chez <span>ITN Design & Création</span></h2>
+
+        <p class="hero-text">
+            ITN Design & Création est votre partenaire de confiance pour la 
+            fabrication de <strong>meubles sur mesure</strong> et la fourniture de 
+            <strong>bois, zinc, ardoise et tuiles</strong>.  
+            Nous mettons notre savoir-faire artisanal et notre expertise technique
+            au service de vos projets de construction et d’aménagement.
+        </p>
+        
+
+        <p class="hero-text">
+            Que ce soit pour votre maison, votre bureau ou un chantier professionnel,
+            nous vous garantissons <strong>qualité, durabilité et finitions soignées</strong>.
+            Contactez-nous dès maintenant pour un devis rapide et personnalisé.
+        </p>
+         <p>tel: 77 239 29 29 / 78 788 84 07</p>
+        <div class="hero-buttons">
+            <a href="https://wa.me/221772392924" target="_blank" class="btn btn-whatsapp">
+                💬 Nous contacter sur WhatsApp
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+                📞 Demander un devis
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<section id="produits" class="animate-section">
+    <h2>Nos Produits</h2>
+    <div class="products-container">
+
+        <!-- Produit Meubles -->
+        <div class="product">
+            <h3>Meubles Blancs</h3>
+            <div class="carousel">
+                <img src="7837b53295e1401bbfbdea03bc0f396c.jpg" alt="Meuble 1">
+                <img src="96840645294c4fb58bd688b20ecb9504.jpg" alt="Meuble 2">
+                <!-- <video autoplay loop muted playsinline>
+                     <source src="VID-20250816-WA0041.mp4" type="video/mp4">
+                       Votre navigateur ne supporte pas la vidéo.
+                   </video> -->
+                <img src="9fe4e893b8ef4758ba5ca454a2c24e03.jpg" alt="Meuble 3">
+                <img src="8250549c99ed44e0980c454f7aae2c4c.jpg" alt="Meuble 4">
+                <img src="08189d6cabf144f9b2ea839d8fdb015c.jpg" alt="Meuble 4">
+                <img src="8b98354fe12ec68ab8be936d91bbc7be.png" alt="Meuble 4">
+                <img src="IMG-20240923-WA0138.jpg" alt="Meuble 4">
+
+            </div>
+            <p>Chambres à coucher élégants et solides.</p>
+            <button onclick="window.open('https://wa.me/221772392924?text=Bonjour ITN Design, je suis intéressé par les meubles','_blank')">Commander sur WhatsApp</button>
+        </div>
+
+
+
+        <div class="product">
+            <h3>Meubles Marrons</h3>
+            <div class="carousel">
+                <img src="IMG-20240923-WA0140.jpg" alt="Meuble 1">
+                <img src="IMG-20240923-WA0164.jpg" alt="Meuble 2">
+                <video autoplay loop muted playsinline>
+                     <source src="VID-20250816-WA0041.mp4" type="video/mp4">
+                       Votre navigateur ne supporte pas la vidéo.
+                   </video>
+                <img src="IMG-20240923-WA0156.jpg" alt="Meuble 3">
+                <img src="ce98372ae54544f4a8d6244363d49d05.jpg" alt="Meuble 4">
+                <img src="IMG-20240923-WA0128.jpg" alt="Meuble 4">
+                <img src="IMG-20240923-WA0149.jpg" alt="Meuble 4">
+
+            </div>
+            <p>Chambres à coucher élégants et solides.</p>
+            <button onclick="window.open('https://wa.me/221772392924?text=Bonjour ITN Design, je suis intéressé par les meubles','_blank')">Commander sur WhatsApp</button>
+        </div>
+
+
+         <div class="product">
+            <h3>Portes & fenetres</h3>
+            <div class="carousel">
+                <img src="63cdce0c79ba479896fac2536579449a.jpg" alt="Bois 1">
+                <img src="416b9666141f492eabd9337a8a833983.jpg" alt="Bois 2">
+                <img src="2308074264fb4e4181da1a03061a8187.jpg" alt="Bois 5">
+                <img src="94630cc2ce1c4d0a80dd6e5e26e611b6_1687515311963.jpg" alt="Bois 3">
+                <img src="95705ee72ecf470299ba62f1b891dd8f.jpg" alt="Bois 4">
+                <img src="ea2d6601ec7a485485dd3e1495a9a6be.jpg" alt="Bois 5">
+                
+               
+               
+            </div>
+            <p>Portes & fenetres de qualité pour aménagement.</p>
+            <button onclick="window.open('https://wa.me/221772392924?text=Bonjour ITN Design, je suis intéressé par vos bois et matériaux','_blank')">Demander le prix sur WhatsApp</button>
+        </div>
+         
+
+
+        <div class="product">
+            <h3>Grand Salons </h3>
+            <div class="carousel">
+                 <img src="IMG_20240406_130231_492.jpg" alt="Meuble 4">
+               
+                <video autoplay loop muted playsinline>
+                     <source src="Snapchat-1014999932.mp4" type="video/mp4">
+                       Votre navigateur ne supporte pas la vidéo.
+                   </video>
+                   <img src="IMG_20250903_174209_477.jpg" alt="Meuble 3">
+                   
+                <img src="IMG_20230625_134400_457.jpg" alt="Meuble 3">
+                <img src="IMG_20231024_100759_500.jpg" alt="Meuble 3">
+                 <img src="IMG_20231024_100730_570.jpg" alt="Meuble 5">
+                <img src="IMG_20240612_191525_719.jpg" alt="Meuble 3">
+                <img src="b42ef448020b49f685ffeff25f747fa4.jpg" alt="Meuble 3">
+                <img src="IMG_20231024_100755_627.jpg" alt="Meuble 3">
+                
+                
+              
+            </div>
+            <p>Salons, fauteuils  élégants et solides.</p>
+            <button onclick="window.open('https://wa.me/221772392924?text=Bonjour ITN Design, je suis intéressé par les meubles','_blank')">Commander sur WhatsApp</button>
+        </div>
+
+
+
+        <div class="product">
+            <h3>Salons Demontable</h3>
+            <div class="carousel">
+                <img src="20251224_163915.jpg" alt="Meuble 1">
+                <img src="20251224_164531.jpg" alt="Meuble 2">
+                <img src="IMG_20240903_100549_131.jpg" alt="Meuble 1">
+                <img src="IMG_20240731_193257_901.jpg" alt="Meuble 2">
+                <img src="20251224_165046.jpg" alt="Meuble 4">
+                <img src="IMG_20240715_191153_349.jpg" alt="Meuble 3">
+                <img src="IMG_20250903_174240_006.jpg" alt="Meuble 3">
+                <img src="IMG_20240406_130039_242.jpg" alt="Meuble 3">
+                <img src="IMG_20240205_121310_597.jpg" alt="Meuble 6">
+                <img src="Image_1712524581393.jpg" alt="Meuble 7">
+                <video autoplay loop muted playsinline>
+                     <source src="Snapchat-702792858.mp4" type="video/mp4">
+                       Votre navigateur ne supporte pas la vidéo.
+                   </video>
+                
+            </div>
+            <p>Salons, fauteuils  élégants et solides.</p>
+            <button onclick="window.open('https://wa.me/221772392924?text=Bonjour ITN Design, je suis intéressé par les meubles','_blank')">Commander sur WhatsApp</button>
+        </div>
+
+
+         <div class="product">
+            <h3>Mini Salons</h3>
+            <div class="carousel">
+                <img src="436a51eb8f304998805073ea4da90314.jpg" alt="Meuble 1">
+                <img src="fd7c0ac6273e42e29524dd38552dd485_1687515311208.jpg" alt="Meuble 2">
+                <img src="IMG_20240205_123211_054.jpg" alt="Meuble 1">
+                <img src="IMG_20240210_190841_613.jpg" alt="Meuble 2">
+                <img src="IMG_20240609_163111_544.jpg" alt="Meuble 4">
+                <img src="IMG-20240130-WA0001.jpg" alt="Meuble 3">
+                
+                <img src="IMG_20240607_192144_550.jpg" alt="Meuble 6">
+                <img src="4caf7a71d3ef401a99e05c871cce3812.jpg" alt="Meuble 7">
+               <video autoplay loop muted playsinline>
+                     <source src="c2531aaafb574de2b5e270a723dde1e1_1731295700662.mp4" type="video/mp4">
+                       Votre navigateur ne supporte pas la vidéo.
+                   </video>
+            </div>
+            <p>Salons, fauteuils  élégants et solides.</p>
+            <button onclick="window.open('https://wa.me/221772392924?text=Bonjour ITN Design, je suis intéressé par les meubles','_blank')">Commander sur WhatsApp</button>
+        </div>
+
+        <!-- Produit Bois -->
+        <div class="product">
+            <h3>Bois & matériaux</h3>
+            <div class="carousel">
+                <img src="4e075729782746e296891b2b270dd2a7.jpg" alt="Bois 1">
+                <img src="8e71a14ac2e947869e683be944ed1e30.jpg" alt="Bois 2">
+                <img src="Capture d’écran 2026-01-02 150449.png" alt="Bois 3">
+                <img src="ff99a789e5e943f9a14250cf2b725f81.jpg" alt="Bois 4">
+                <img src="Capture d’écran 2026-01-02 150902.png" alt="Bois 5">
+                <img src="Capture d’écran 2026-01-02 150738.png" alt="Bois 5">
+                <img src="Capture d’écran 2026-01-02 150549.png" alt="Bois 5">
+               
+            </div>
+            <p>Bois de qualité pour menuiserie, construction et aménagement.</p>
+            <button onclick="window.open('https://wa.me/221772392924?text=Bonjour ITN Design, je suis intéressé par vos bois et matériaux','_blank')">Demander le prix sur WhatsApp</button>
+        </div>
+         
+          <div class="product">
+            <h3> Tuiles</h3>
+            <div class="carousel">
+                <img src="IMG_20240116_140347_677.jpg" alt="Zinc 1">
+                <img src="d88e055c9e0e4300a80aa750fad9a3a3.jpg" alt="Zinc 2">
+                <img src="Capture d’écran 2026-01-02 152314.png" alt="Zinc 3">
+                <img src="Capture d’écran 2026-01-02 152214.png" alt="Zinc 3">
+                <img src="Capture d’écran 2026-01-02 152045.png" alt="Zinc 3">
+                
+                <img src="dc799deb7d0240de8c19025c339d4592.jpg" alt="Zinc 3">
+                <img src="IMG_20240710_150550_797.jpg" alt="Zinc 3">
+                
+                
+            </div>
+            <p>Vente de tuiles pour toiture et couverture.</p>
+            <button onclick="window.open('https://wa.me/221772392924?text=Bonjour ITN Design, je suis intéressé par votre zinc, ardoise ou tuiles','_blank')">Commander sur WhatsApp</button>
+        </div>
+
+
+        <!-- Produit Zinc / Ardoise / Tuiles -->
+        <div class="product">
+            <h3>Zinc, Ardoise & etais</h3>
+            <div class="carousel">
+                <img src="08d965a45b9e47a2be805b1e5a7cf6f0.jpg" alt="Zinc 1">
+                <img src="da13e7245cb34ea893ccb28dabe7eb82.jpg" alt="Zinc 2">
+                <img src="c58e9f7601f345ae8dd41257dbe4cf7f.jpg" alt="Zinc 3">
+               <img src="0b6c22ec50dd4b37a2ff51df245e03b0.jpg" alt="Zinc 3">
+               <img src="IMG_20240718_114838_030.jpg" alt="Zinc 3">
+               <img src="299fe1d163b54c258603d4e603fff829.jpg" alt="Zinc 3">
+               <img src="c58e9f7601f345ae8dd41257dbe4cf7f.jpg" alt="Zinc 3">
+               <img src="f78b8a49c44347158cab381ad015e6bc.jpg" alt="Zinc 3">
+               
+            </div>
+            <p>Vente de zinc, ardoise et etais pour toiture et couverture.</p>
+            <button onclick="window.open('https://wa.me/221772392924?text=Bonjour ITN Design, je suis intéressé par votre zinc, ardoise ou tuiles','_blank')">Commander sur WhatsApp</button>
+        </div>
+
+
+    </div>
+</section>
+
+<!-- === Section À propos améliorée === -->
+<section id="apropos" class="animate-section">
+    <h2>À propos de ITN Design & Création</h2>
+    <div class="apropos-container" style="display:flex; flex-wrap:wrap; gap:30px; align-items:center; justify-content:center;">
+        
+        <!-- Image / Illustration -->
+        <div style="flex:1; min-width:300px; text-align:center;">
+            <img src="ChatGPT Image 1 janv. 2026, 19_31_56.png" alt="À propos ITN Design" style="width:100%; max-width:400px; border-radius:15px; box-shadow:0 6px 15px rgba(0,0,0,0.2);">
+        </div>
+
+        <!-- Texte amélioré -->
+        <div style="flex:1; min-width:300px;">
+            <p>Chez <strong>ITN Design & Création</strong>, nous sommes passionnés par la conception de meubles uniques et la fourniture de matériaux de construction de qualité. Nous vous accompagnons dans tous vos projets, que ce soit pour :</p>
+            <ul>
+                <li>La création de chambres, salons et fauteuils sur mesure.</li>
+                <li>La fourniture de bois et matériaux pour construction et menuiserie.</li>
+                <li>La vente de zinc, ardoise et tuiles pour vos toitures.</li>
+            </ul>
+            <p>Notre objectif est de garantir la <strong>qualité, l’esthétique et la satisfaction client</strong> à chaque projet. Avec ITN Design, vos idées prennent vie !</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- === Section Contact améliorée === -->
+<section id="contact" class="contact-section animate-section">
+    <div class="contact-container">
+        <h2>Contactez-nous</h2>
+        <p>Envoyez-nous un message directement sur WhatsApp, nous vous répondrons rapidement !</p>
+
+        <form id="whatsappForm" onsubmit="sendWhatsApp(); return false;">
+            <input type="text" id="name" placeholder="Votre nom" required>
+            <input type="email" id="email" placeholder="Votre email" required>
+            <textarea id="message" placeholder="Votre message" required></textarea>
+            <button type="submit">Envoyer sur WhatsApp</button>
+        </form>
+    </div>
+</section>
+
+<script>
+function sendWhatsApp() {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const msg = document.getElementById('message').value;
+
+    const text = `Bonjour ITN Design, je m'appelle ${name}, mon email est ${email}, et je vous écris: ${msg}`;
+
+    window.open('https://wa.me/221772392924?text=' + encodeURIComponent(text), '_blank');
+}
+</script>
+
+
+
+<!-- Bouton WhatsApp flottant -->
+<div class="whatsapp-float">
+    <a href="https://wa.me/221772392924?text=Bonjour ITN Design, je souhaite vous contacter" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+</div>
+
+<footer>
+    <p>&copy; 2026 ITN Design & Création | Tous droits réservés</p>
+</footer>
+
+<!-- === Script pour animations et carousel === -->
+<script>
+// Sections animation au scroll
+const sections = document.querySelectorAll('.animate-section');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{ threshold: 0.1 });
+sections.forEach(section => observer.observe(section));
+
+// Carousel auto-scroll optionnel
+document.querySelectorAll('.carousel').forEach(carousel => {
+    let scrollAmount = 0;
+    setInterval(() => {
+        scrollAmount += 320;
+        if(scrollAmount >= carousel.scrollWidth - carousel.clientWidth){
+            scrollAmount = 0;
+        }
+        carousel.scrollTo({
+            left: scrollAmount,
+            behavior: 'smooth'
+        });
+    }, 4000);
+});
+</script>
+
+</body>
+</html>
